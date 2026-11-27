@@ -1,0 +1,11 @@
+import { Router } from "express";
+import { getCourseAttendance, bulkMarkAttendance, editAttendance, mySummary, shortageList } from "../controllers/attendanceController.js";
+import { protect, allowRoles } from "../middleware/authMiddleware.js";
+const router = Router();
+router.use(protect);
+router.get("/my-summary", allowRoles("student"), mySummary);
+router.get("/shortage", allowRoles("admin", "teacher"), shortageList);
+router.get("/course/:courseId", allowRoles("admin", "teacher"), getCourseAttendance);
+router.post("/bulk", allowRoles("admin", "teacher"), bulkMarkAttendance);
+router.patch("/:id", allowRoles("admin", "teacher"), editAttendance);
+export default router;

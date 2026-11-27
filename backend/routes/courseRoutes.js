@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { listCourses, getCourse, createCourse, enrolStudent } from "../controllers/courseController.js";
+import { protect, allowRoles } from "../middleware/authMiddleware.js";
+const router = Router();
+router.use(protect);
+router.get("/", listCourses);
+router.post("/", allowRoles("admin", "teacher"), createCourse);
+router.get("/:id", getCourse);
+router.post("/:id/enrol", allowRoles("admin", "teacher"), enrolStudent);
+export default router;
