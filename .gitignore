@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Builds
+client/dist/
+*.tsbuildinfo
+
+# Secrets – never commit
+.env
+.env.*
+!.env.example
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+*.log
